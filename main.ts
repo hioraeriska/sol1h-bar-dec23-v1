@@ -85,7 +85,7 @@ rl.on('line', (line) => {
     const tp = slv === 'extreme' ? 0.10 : slv === 'trend' ? 0.09 : slv === 'probe' ? 0.01 : 0.05;
     const maxAge = slv === 'extreme' ? 28 : slv === 'trend' ? 40 : slv === 'probe' ? 1 : 24;
     const age = bar - (entryBar.get(s) ?? bar);
-    const trail = (peakPnl.get(s) ?? 0) > 0.045 && pnl < (peakPnl.get(s) ?? 0) - 0.022;
+    const trail = (peakPnl.get(s) ?? 0) > 0.06 && pnl < (peakPnl.get(s) ?? 0) - 0.022;
     if (pnl > tp || trail || pnl < -0.07 || age > maxAge) {
       orders.push({ side: 'sell', client_id: 'o' + (++orderSeq), symbol: s, qty: p.qty.toString(), max_slippage_bps: 1000 });
       selling.add(s);
